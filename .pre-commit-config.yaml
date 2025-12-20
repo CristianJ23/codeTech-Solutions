@@ -1,0 +1,9 @@
+repos:
+-   repo: local
+    hooks:
+    -   id: backend-deps
+        name: Update Python Requirements
+        # Usamos barras invertidas para Windows
+        entry: cmd /c "backend\env\Scripts\python.exe -m pip freeze > backend\requirements.txt && git add backend\requirements.txt"
+        language: system
+        pass_filenames: false
